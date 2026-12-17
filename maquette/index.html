@@ -902,17 +902,17 @@ a:hover .roule .l,a:focus-visible .roule .l{transform:translateY(-50%)}
       const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#scene',start:'top top',end:'+=100%',scrub:true,pin:true,refreshPriority:1}});
       tl.to('.scene-soir',{opacity:1},0)
         .to('.scene-soleil',{yPercent:large?250:190},0)
-        .to('.plan-quartier',{yPercent:-20},0)
+        .to('.plan-quartier',{yPercent:-7},0)
         .to('.plan-quartier .fenetres',{opacity:1},0)
-        .to('.plan-toit',{yPercent:-38},0)
+        .to('.plan-toit',{yPercent:-15},0)
         .to('.scene-texte',{yPercent:-35,color:'#FBFAF7'},0)
         .to('.scene-indice',{opacity:0,duration:.12},0);
-      if(large) tl.to('.plan-collines',{yPercent:-4},0).to('.plan-arbres',{yPercent:-10},0);
+      if(large) tl.to('.plan-collines',{yPercent:-1.5},0).to('.plan-arbres',{yPercent:-4},0);
     });
     mm.add('(max-width:640px)',()=>{
       gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#scene',start:'top top',end:'bottom top',scrub:true,refreshPriority:1}})
-        .to('.plan-quartier',{yPercent:-10},0)
-        .to('.plan-toit',{yPercent:-24},0)
+        .to('.plan-quartier',{yPercent:-5},0)
+        .to('.plan-toit',{yPercent:-12},0)
         .to('.scene-indice',{opacity:0,duration:.2},0);
     });
   }
