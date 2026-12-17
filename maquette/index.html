@@ -69,6 +69,23 @@ a:hover .roule .l,a:focus-visible .roule .l{transform:translateY(-50%)}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--encre);background:transparent;cursor:pointer;margin-left:auto}
 .burger i{display:block;width:18px;height:2px;background:var(--encre);margin:4px auto}
 
+/* ---------- Ouverture en plans superposés ---------- */
+.scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:#8EC3E6}
+.scene-ciel{position:absolute;inset:0;background:linear-gradient(#7DB7E0,#CFE6F3 62%,#EEF3F1)}
+.scene-soir{position:absolute;inset:0;background:linear-gradient(#26345E 0%,#8E3F4A 42%,#D8673F 66%,#F2A65A 82%);opacity:0}
+.scene-soleil{position:absolute;left:64%;top:20%;width:clamp(80px,11vw,170px);aspect-ratio:1;border-radius:50%;background:#E8622A;box-shadow:0 0 90px 24px rgba(242,166,90,.45)}
+.scene-plan{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+.plan-collines path{fill:#97AFC3}
+.plan-arbres{fill:#5A7464}
+.plan-quartier .maisons{fill:#2E3947}
+.plan-quartier .fenetres{fill:var(--or-pale);opacity:.12}
+.scene-texte{position:absolute;left:0;right:0;top:clamp(104px,19vh,200px);z-index:2;color:var(--encre)}
+.scene-texte .crayon{display:block;font-size:clamp(24px,3vw,40px);transform:rotate(-3deg);transform-origin:left;margin-bottom:8px}
+.scene-texte .titre{font-size:clamp(40px,8vw,132px)}
+.scene-indice{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:3;font:400 22px/1 var(--f-crayon);color:var(--blanc)}
+.scene + .heros{padding-top:clamp(64px,8vw,120px)}
+@media (max-width:1024px){.plan-arbres{display:none}}
+
 /* ---------- Héros ---------- */
 .heros{position:relative;padding-top:clamp(120px,16vw,190px);padding-bottom:40px}
 .heros .crayon{font-size:clamp(26px,3.2vw,42px);display:block;transform:rotate(-3deg);transform-origin:left;margin-bottom:10px}
@@ -369,6 +386,34 @@ a:hover .roule .l,a:focus-visible .roule .l{transform:translateY(-50%)}
 </header>
 
 <main id="haut">
+  <!-- OUVERTURE EN PLANS SUPERPOSÉS : chaque plan défile à sa vitesse, du ciel jusqu'au toit -->
+  <section class="scene" id="scene" aria-labelledby="scene-titre">
+    <div class="scene-ciel" aria-hidden="true"><div class="scene-soir"></div></div>
+    <div class="scene-soleil" aria-hidden="true"></div>
+    <svg class="scene-plan plan-collines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 640 C120 630 190 600 260 610 C330 560 380 470 470 470 C560 470 600 560 660 600 C720 620 760 610 820 600 C880 540 930 500 1000 505 C1070 510 1110 570 1160 600 C1230 610 1290 560 1350 545 C1420 530 1470 590 1520 610 C1560 620 1590 625 1600 625 L1600 900 L0 900Z"/></svg>
+    <svg class="scene-plan plan-arbres" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-20 644.7541289798702 L2 770 L-42 770Z"/><path d="M15 656.2377602868889 L37 770 L-7 770Z"/><circle cx="57" cy="705" r="49"/><circle cx="99" cy="702" r="45"/><circle cx="132" cy="707" r="47"/><circle cx="160" cy="698" r="40"/><path d="M210 669.2166722143147 L232 770 L188 770Z"/><circle cx="264" cy="712" r="45"/><circle cx="317" cy="722" r="37"/><circle cx="368" cy="723" r="31"/><circle cx="407" cy="713" r="54"/><circle cx="455" cy="724" r="28"/><circle cx="498" cy="727" r="39"/><path d="M551 678.0721932920032 L573 770 L529 770Z"/><circle cx="587" cy="714" r="54"/><circle cx="618" cy="720" r="35"/><circle cx="657" cy="710" r="42"/><circle cx="690" cy="700" r="40"/><circle cx="735" cy="715" r="41"/><circle cx="782" cy="707" r="38"/><circle cx="815" cy="722" r="37"/><circle cx="853" cy="731" r="52"/><path d="M904 675.5917644852734 L926 770 L882 770Z"/><path d="M934 640.2276908234821 L956 770 L912 770Z"/><circle cx="967" cy="717" r="30"/><path d="M1011 644.6877447537555 L1033 770 L989 770Z"/><circle cx="1063" cy="699" r="53"/><circle cx="1112" cy="725" r="26"/><path d="M1140 662.9895946583662 L1162 770 L1118 770Z"/><circle cx="1173" cy="707" r="41"/><circle cx="1206" cy="720" r="33"/><path d="M1259 670.6443637659048 L1281 770 L1237 770Z"/><circle cx="1285" cy="698" r="45"/><circle cx="1312" cy="696" r="32"/><circle cx="1355" cy="726" r="34"/><circle cx="1387" cy="704" r="28"/><circle cx="1434" cy="734" r="41"/><circle cx="1463" cy="707" r="30"/><path d="M1516 647.011859224649 L1538 770 L1494 770Z"/><circle cx="1568" cy="704" r="55"/><path d="M1607 656.3400408794824 L1629 770 L1585 770Z"/><rect x="0" y="740" width="1600" height="1200"/></svg>
+    <svg class="scene-plan plan-quartier" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="maisons"><path d="M-30 820 V748 L59 684 L148 748 V820Z"/><rect x="316" y="668" width="16" height="58"/><path d="M174 820 V743 L284 660 L393 743 V820Z"/><rect x="564" y="631" width="16" height="67"/><path d="M430 820 V716 L533 621 L636 716 V820Z"/><rect x="806" y="651" width="16" height="48"/><path d="M661 820 V713 L772 644 L884 713 V820Z"/><rect x="1036" y="658" width="16" height="60"/><path d="M907 820 V735 L1006 649 L1105 735 V820Z"/><rect x="1229" y="672" width="16" height="40"/><path d="M1129 820 V724 L1206 666 L1283 724 V820Z"/><path d="M1294 820 V719 L1405 624 L1516 719 V820Z"/><rect x="1678" y="639" width="16" height="66"/><path d="M1547 820 V724 L1648 630 L1749 724 V820Z"/><rect x="0" y="815" width="1600" height="1200"/></g><g class="fenetres"><rect x="-6" y="764" width="20" height="24" rx="2"/><rect x="65" y="764" width="20" height="24" rx="2"/><rect x="198" y="759" width="20" height="24" rx="2"/><rect x="259" y="759" width="20" height="24" rx="2"/><rect x="454" y="732" width="20" height="24" rx="2"/><rect x="511" y="732" width="20" height="24" rx="2"/><rect x="568" y="732" width="20" height="24" rx="2"/><rect x="685" y="729" width="20" height="24" rx="2"/><rect x="747" y="729" width="20" height="24" rx="2"/><rect x="809" y="729" width="20" height="24" rx="2"/><rect x="985" y="751" width="20" height="24" rx="2"/><rect x="1039" y="751" width="20" height="24" rx="2"/><rect x="1153" y="740" width="20" height="24" rx="2"/><rect x="1212" y="740" width="20" height="24" rx="2"/><rect x="1318" y="735" width="20" height="24" rx="2"/><rect x="1442" y="735" width="20" height="24" rx="2"/><rect x="1571" y="740" width="20" height="24" rx="2"/><rect x="1626" y="740" width="20" height="24" rx="2"/><rect x="1682" y="740" width="20" height="24" rx="2"/></g></svg>
+    <svg class="scene-plan plan-toit" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="pBardeauxScene" width="72" height="30" patternUnits="userSpaceOnUse">
+          <rect width="72" height="30" fill="#34332F"/>
+          <path d="M0 29.5H72M18 0V15M54 15V30" stroke="#1E1D1B" stroke-width="2"/>
+          <path d="M0 15H72" stroke="#45433E" stroke-width="1.5"/>
+        </pattern>
+      </defs>
+      <rect x="1120" y="640" width="70" height="120" fill="#7A3B2A"/>
+      <rect x="1110" y="628" width="90" height="16" fill="#5A2B1F"/>
+      <path d="M-40 900 L330 735 L1640 735 L1640 2100 L-40 2100Z" fill="url(#pBardeauxScene)"/>
+      <path d="M330 735 L1640 735" stroke="var(--or)" stroke-width="10"/>
+      <path d="M-40 900 L330 735" stroke="#1E1D1B" stroke-width="8"/>
+    </svg>
+    <div class="scene-texte enveloppe">
+      <span class="crayon">du ciel jusqu'au faîte</span>
+      <p class="titre" id="scene-titre">Votre toit,<br>fait pour durer.</p>
+    </div>
+    <span class="scene-indice" aria-hidden="true">défilez ↓</span>
+  </section>
+
   <!-- HÉROS -->
   <section class="heros enveloppe">
     <span class="crayon" data-crayon>Couvreur GAF Master Elite · Rive-Sud</span>
@@ -823,11 +868,14 @@ a:hover .roule .l,a:focus-visible .roule .l{transform:translateY(-50%)}
   // 1. Entrée du héros : chaque mot monte de son masque, en cascade.
   const titre=document.getElementById('titre-heros');
   const motsTitre=mots(titre);
-  const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  const tl=gsap.timeline({defaults:{ease:'expo.out'},scrollTrigger:{trigger:'.heros',start:'top 75%',once:true}});
   // Le logo s'assemble : la cheminée et le petit toit, le grand toit, le mur, puis le T.
-  tl.from('#entete .maison-ot path',{y:-40,opacity:0,duration:.7,stagger:.12,ease:'back.out(2.2)'})
+  gsap.timeline({defaults:{ease:'expo.out'}})
+    .from('#entete .maison-ot path',{y:-40,opacity:0,duration:.7,stagger:.12,ease:'back.out(2.2)'})
     .from('#entete .nom-ot',{x:-12,opacity:0,duration:.6},'-=.3')
-    .from('[data-crayon]',{clipPath:'inset(0 100% 0 0)',duration:1.1,ease:'power2.inOut'})
+    .from('.scene-texte .crayon',{clipPath:'inset(0 100% 0 0)',duration:1.1,ease:'power2.inOut'},'-=.2')
+    .from('#scene-titre',{y:60,opacity:0,duration:1.2},'-=.7');
+  tl.from('[data-crayon]',{clipPath:'inset(0 100% 0 0)',duration:1.1,ease:'power2.inOut'})
     .from(motsTitre,{yPercent:115,rotate:6,duration:1.2,stagger:.07},'-=.6')
     .from('[data-apparait]',{y:30,opacity:0,duration:1,stagger:.12},'-=.7')
     .from('.pv1',{y:160,rotate:-4,opacity:0,duration:1.3,ease:'power3.out'},'-=1')
@@ -843,6 +891,30 @@ a:hover .roule .l,a:focus-visible .roule .l{transform:translateY(-50%)}
         scrollTrigger:{trigger:'.heros',start:'top top',end:'bottom top',scrub:.4}});
     });
     gsap.to(titre,{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.heros',start:'top top',end:'bottom top',scrub:true}});
+  }
+
+  // 1 bis. Ouverture en plans : chaque plan défile à sa vitesse, et le jour tombe pendant qu'on descend vers le toit.
+  // Ordinateur : cinq plans, scène tenue un écran. iPad : ciel, quartier et toit. Téléphone : quartier et toit, sans tenir la page.
+  {
+    const mm=gsap.matchMedia();
+    mm.add('(min-width:641px)',()=>{
+      const large=innerWidth>1024;
+      const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#scene',start:'top top',end:'+=100%',scrub:true,pin:true,refreshPriority:1}});
+      tl.to('.scene-soir',{opacity:1},0)
+        .to('.scene-soleil',{yPercent:large?250:190},0)
+        .to('.plan-quartier',{yPercent:-20},0)
+        .to('.plan-quartier .fenetres',{opacity:1},0)
+        .to('.plan-toit',{yPercent:-38},0)
+        .to('.scene-texte',{yPercent:-35,color:'#FBFAF7'},0)
+        .to('.scene-indice',{opacity:0,duration:.12},0);
+      if(large) tl.to('.plan-collines',{yPercent:-4},0).to('.plan-arbres',{yPercent:-10},0);
+    });
+    mm.add('(max-width:640px)',()=>{
+      gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#scene',start:'top top',end:'bottom top',scrub:true,refreshPriority:1}})
+        .to('.plan-quartier',{yPercent:-10},0)
+        .to('.plan-toit',{yPercent:-24},0)
+        .to('.scene-indice',{opacity:0,duration:.2},0);
+    });
   }
 
   // Tampons GAF et RONA : ils s'abattent comme un sceau.
